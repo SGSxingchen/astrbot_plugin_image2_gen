@@ -1,0 +1,57 @@
+{
+  "api_key": {
+    "description": "API Key，建议填 sk-...；也可留空使用环境变量 IMAGE2_API_KEY 或 OPENAI_API_KEY",
+    "type": "string",
+    "hint": "OpenAI 兼容服务的 Bearer Token，例如 sk-...；留空时依次读取 IMAGE2_API_KEY、OPENAI_API_KEY。",
+    "obvious_hint": true,
+    "default": ""
+  },
+  "base_url": {
+    "description": "API Base URL（OpenAI 兼容）。CLIProxyAPI 可填 http://127.0.0.1:8317/v1",
+    "type": "string",
+    "hint": "填写到 /v1 结尾的基础地址，插件会自动拼接 /images/generations 或 /images/edits。",
+    "default": "https://api.openai.com/v1"
+  },
+  "model": {
+    "description": "图像生成模型名，CLIProxyAPI Codex 通道默认是 gpt-image-2",
+    "type": "string",
+    "hint": "后端 Images API 支持的模型名称，例如 gpt-image-2。",
+    "default": "gpt-image-2"
+  },
+  "timeout": {
+    "description": "请求 OpenAI 兼容接口的超时时间（秒）",
+    "type": "int",
+    "hint": "单次 HTTP 请求总超时时间，图片生成通常较慢，建议不低于 120 秒。",
+    "default": 180
+  },
+  "msg_generating": {
+    "description": "/image2 指令收到普通生图请求时的提示语，留空则不发提示",
+    "type": "string",
+    "hint": "仅用于文本生成图片场景。留空字符串可关闭这条等待提示。",
+    "default": "收到啦，希娅开始画图了，可能要等一小会儿嘛..."
+  },
+  "msg_editing": {
+    "description": "/image2 指令收到带参考图的改图请求时的提示语，留空则不发提示",
+    "type": "string",
+    "hint": "仅用于附图或引用图的改图场景。留空字符串可关闭这条等待提示。",
+    "default": "收到啦，希娅开始改图了，可能要等一小会儿嘛..."
+  },
+  "msg_tool_dispatched": {
+    "description": "LLM 工具触发画图后立即返回给 LLM 的执行回执（不直接发给用户，会引导 LLM 自己再回复一句简短等待提示）",
+    "type": "string",
+    "hint": "可使用 {ref_note} 占位符；该文本返回给 LLM，不会作为插件消息直接发送给用户。",
+    "default": "画图任务已派发到后台{ref_note}，画好后会自动把图发送到当前会话。请你（LLM）直接给用户一句简短的等待提示，不要重复 prompt，也不要复述这个回执。"
+  },
+  "msg_tool_ref_note": {
+    "description": "msg_tool_dispatched 中 {ref_note} 的内容，仅在带参考图时插入，留空则不插入",
+    "type": "string",
+    "hint": "仅当 LLM 工具调用携带或自动提取到参考图时插入。",
+    "default": "（基于参考图改图）"
+  },
+  "msg_generate_failed": {
+    "description": "生图失败时的提示语，可用 {error} 占位符插入错误信息",
+    "type": "string",
+    "hint": "可使用 {error} 占位符显示接口或处理错误；占位符错误时会自动降级拼接错误文本。",
+    "default": "生成失败了呀：{error}"
+  }
+}

@@ -1,0 +1,31 @@
+name: astrbot_plugin_image2_gen
+display_name: Image-2 生图
+desc: "调用 OpenAI 兼容 Images API 的 image-2 模型生成或编辑图片并发送"
+version: 1.2.0
+author: SGSxingchen
+repo: https://github.com/SGSxingchen/astrbot_plugin_image2_gen
+support_platforms:
+  - aiocqhttp
+  - qq_official
+  - qq_official_webhook
+  - wecom
+  - wecom_ai_bot
+  - lark
+  - telegram
+  - discord
+  - slack
+  - kook
+  - dingtalk
+  - line
+  - satori
+  - mattermost
+  - misskey
+  - weixin_oc
+  - weixin_official_account
+  - webchat
+keywords:
+  - image
+  - image-generation
+  - gpt-image-2
+  - openai
+  - images-api
